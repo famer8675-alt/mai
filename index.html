@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى مي | عالمك الخاص للروقان والمذاكرة والنجاح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="navy">
+
+  <!-- 1. Custom Magnetic Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- 2. Preloader Intro -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-name shimmer-text">مـــي</div>
+      <p>جاري تجهيز عالمك الفخم...</p>
+      <div class="preloader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- 3. Interactive Starfield Canvas -->
+  <canvas id="starfield"></canvas>
+
+  <!-- 4. Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- 5. Toast Notifications Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 6. Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Top Sticky Header -->
+  <header class="top-bar glass">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>عالم مي ✨</span>
+    </div>
+    <div class="xp-mini" title="مستوى الإنجاز">
+      <span id="levelBadge">المستوى 1</span>
+      <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      <small id="xpText">0 XP</small>
+    </div>
+    <div class="controls">
+      <button class="t-btn" data-set-theme="navy">كحلي وذهبي</button>
+      <button class="t-btn" data-set-theme="purple">بنفسجي هادي</button>
+      <button class="t-btn" data-set-theme="rose">وردي ناعم</button>
+      <button class="t-btn" id="zenToggle" title="وضع التركيز">🧘 Zen</button>
+    </div>
+  </header>
+
+  <!-- Smart Time Greeting & Status Bar -->
+  <div class="status-bar">
+    <div class="status-pill glass">
+      <span class="online-dot"></span>
+      <span id="smartGreeting">أهلاً يا مي.. أنا في ضهرك دايماً في أي وقت ❤️</span>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero section reveal">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="badge">تالتة ثانوي 2027 • قدها ونص</span>
+        <h1 class="hero-title shimmer-text">أهلاً يا مي</h1>
+        <p class="hero-sub">
+          المنصة دي متصممة مخصوص عشانك.. للهدوء، المذاكرة الذكية، الصلاة، والروقان. كل خطوة بتعمليها النهاردة بتقربك من حلمك.
+        </p>
+
+        <!-- Live Countdown to Thanaweya Amma -->
+        <div class="countdown-box glass">
+          <div class="cd-title">⏳ العد التنازلي لامتحانات تالتة ثانوي</div>
+          <div class="cd-grid">
+            <div><strong id="cdDays">00</strong><span>يوم</span></div>
+            <div><strong id="cdHours">00</strong><span>ساعة</span></div>
+            <div><strong id="cdMins">00</strong><span>دقيقة</span></div>
+            <div><strong id="cdSecs">00</strong><span>ثانية</span></div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#prayer" class="btn btn-primary">ركن الصلاة والأدعية</a>
+          <button class="btn btn-outline" id="openEmergency">دوسي هنا لو حاسة بإحباط</button>
+        </div>
+      </div>
+
+      <!-- Glowing Profile Frame (1.jpg) -->
+      <div class="hero-visual tilt-card">
+        <div class="glow-ring">
+          <div class="profile-frame">
+            <img src="1.jpg" alt="مي" />
+          </div>
+        </div>
+        <div class="floating-note glass">أجمل بطلة في تالتة ثانوي 🌟</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Heartbeat Line Divider -->
+  <div class="heartbeat-divider">
+    <svg viewBox="0 0 600 60" preserveAspectRatio="none">
+      <path class="hb-path" d="M0,30 L180,30 L200,10 L220,50 L240,5 L260,55 L280,30 L600,30" />
+    </svg>
+    <span>كل ما تقربي من حلمك.. فرحتي بتزيد ❤️</span>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>الصلاة أولاً.. وتوفيق ربنا أهم من أي مجهود ✨</span>
+      <span>أنتِ شاطرة ومجتهدة وتستاهلي كل خير 💛</span>
+      <span>كل تعب اليوم هيتحول لفرحة كبيرة يوم النتيجة 🎓</span>
+      <span>ممنوع المقارنة.. رحلتك أنتِ مميزة لوحدها 🌿</span>
+      <span>أنا فخور بيكي دايماً في كل خطوة ❤️</span>
+    </div>
+  </div>
+
+  <!-- Interactive Fingerprint Hold & Daily Quote -->
+  <section class="section reveal">
+    <div class="dual-grid">
+      <div class="fingerprint-card glass tilt-card">
+        <h3>بصمة شحن الطاقة 👆</h3>
+        <p class="muted">اضغطي مطولاً لمدة 3 ثواني عشان تفتحي رسالة مفاجأة</p>
+        <div class="fp-btn" id="fpBtn">
+          <div class="fp-progress" id="fpProgress"></div>
+          <span>🫆</span>
+        </div>
+        <p class="fp-msg" id="fpMsg"></p>
+      </div>
+
+      <div class="daily-quote-card glass tilt-card">
+        <span class="tag">رسالة اليوم التلقائية</span>
+        <h3 id="dailyDateLabel">اليوم</h3>
+        <p id="dailyAutoQuote" class="quote-big"></p>
+        <div class="streak-wrap">
+          <span>سلسلة نجاحك الأسبوعية (Streak):</span>
+          <div class="streak-dots" id="streakDots">
+            <span data-day="0">س</span><span data-day="1">ح</span><span data-day="2">ن</span>
+            <span data-day="3">ث</span><span data-day="4">ر</span><span data-day="5">خ</span><span data-day="6">ج</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRAYER & FAITH SECTION -->
+  <section id="prayer" class="section reveal">
+    <div class="section-head">
+      <span class="tag">أهم ركن في المنصة</span>
+      <h2 class="shimmer-text">رفيق الصلاة والبركة 🕌</h2>
+      <p>قبل أي كتاب أو أي امتحان.. قلبك يرتاح بربنا، وكل حاجة صعبة بتهون.</p>
+    </div>
+
+    <div class="prayer-grid">
+      <!-- 5 Prayers Tracker -->
+      <div class="prayer-card glass">
+        <h3>جدول الصلوات الخمس اليومي (+15 XP لكل صلاة)</h3>
+        <div class="prayer-list" id="prayerList">
+          <label class="p-item"><input type="checkbox" data-name="الفجر" /><span>الفجر</span></label>
+          <label class="p-item"><input type="checkbox" data-name="الظهر" /><span>الظهر</span></label>
+          <label class="p-item"><input type="checkbox" data-name="العصر" /><span>العصر</span></label>
+          <label class="p-item"><input type="checkbox" data-name="المغرب" /><span>المغرب</span></label>
+          <label class="p-item"><input type="checkbox" data-name="العشاء" /><span>العشاء</span></label>
+        </div>
+        <div class="progress-ring-row">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" class="ring-bg" />
+              <circle cx="50" cy="50" r="42" class="ring-fg" id="prayerRing" />
+            </svg>
+            <span id="prayerPct">0%</span>
+          </div>
+          <p class="muted">نسبة التزامك بالصلاة النهاردة</p>
+        </div>
+      </div>
+
+      <!-- Digital Tasbih -->
+      <div class="tasbih-card glass">
+        <h3>السبحة الإلكترونية 📿</h3>
+        <div class="tasbih-display" id="tasbihCount">0</div>
+        <p class="tasbih-phrase" id="tasbihPhrase">استغفر الله العظيم</p>
+        <div class="tasbih-actions">
+          <button class="btn btn-primary" id="tasbihBtn">سبّحي (+1)</button>
+          <button class="btn btn-sm" id="tasbihSwitch">تغيير الذكر</button>
+          <button class="btn btn-sm" id="tasbihReset">تصفير</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Azkar Counters -->
+    <div class="azkar-interactive glass">
+      <h3>أذكار الصباح والمساء (دوسي على الذكر للعد)</h3>
+      <div class="azkar-items" id="azkarItems">
+        <button class="azkar-chip" data-left="3"><span>قل هو الله أحد (معوذات)</span><b>3</b></button>
+        <button class="azkar-chip" data-left="3"><span>بسم الله الذي لا يضر مع اسمه شيء</span><b>3</b></button>
+        <button class="azkar-chip" data-left="7"><span>حسبي الله لا إله إلا هو عليه توكلت</span><b>7</b></button>
+        <button class="azkar-chip" data-left="10"><span>اللهم صلِّ وسلم على نبينا محمد</span><b>10</b></button>
+      </div>
+    </div>
+
+    <!-- Accordion Duas -->
+    <div class="accordion-wrap">
+      <details class="acc-item glass" open>
+        <summary>📖 دعاء قبل المذاكرة</summary>
+        <div class="acc-body">اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين. اللهم اجعل لساني عامراً بذكرك، وقلبي بخشيتك، وسري بطاعتك، إنك على كل شيء قدير.</div>
+      </details>
+      <details class="acc-item glass">
+        <summary>📚 دعاء بعد المذاكرة</summary>
+        <div class="acc-body">اللهم إني أستودعك ما قرأت وما حفظت وما تعلمت، فرده إليّ عند حاجتي إليه، إنك على كل شيء قدير، وحسبنا الله ونعم الوكيل.</div>
+      </details>
+      <details class="acc-item glass">
+        <summary>🚪 دعاء الخروج من البيت (رايحة الدرس أو الامتحان)</summary>
+        <div class="acc-body">بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله. ربِ اشرح لي صدري ويسر لي أمري واحلل عقدة من لساني يفقهوا قولي.</div>
+      </details>
+      <details class="acc-item glass">
+        <summary>🎉 لما تجيبي درجة حلوة</summary>
+        <div class="acc-body">الحمد لله الذي بنعمته تتم الصالحات، اللهم لك الحمد والشكر على هذا التوفيق، اللهم زدني علماً وتوفيقاً.</div>
+      </details>
+      <details class="acc-item glass">
+        <summary>🤍 لما تجيبي درجة وحشة</summary>
+        <div class="acc-body">قدر الله وما شاء فعل، الحمد لله على كل حال. اللهم أجرني في مصيبتي واخلف لي خيراً منها، وعوضني بالأحسن يا رب.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- STUDY LAB SECTION -->
+  <section id="study" class="section reveal">
+    <div class="section-head">
+      <span class="tag">محطة المذاكرة الذكية</span>
+      <h2>ركن التركيز وتنظيم الوقت 📚</h2>
+    </div>
+
+    <div class="study-grid">
+      <!-- Real Pomodoro Timer -->
+      <div class="pomo-box glass">
+        <h3>⏱️ مؤقت بومودورو حقيقي</h3>
+        <div class="pomo-circle">
+          <strong id="pomoTimer">25:00</strong>
+          <small id="pomoModeLabel">وقت التركيز</small>
+        </div>
+        <div class="pomo-actions">
+          <button class="btn btn-primary btn-sm" id="pomoStart">ابدئي ▶</button>
+          <button class="btn btn-sm" id="pomoPause">إيقاف ⏸</button>
+          <button class="btn btn-sm" id="pomoReset">إعادة 🔄</button>
+          <button class="btn btn-sm" id="pomoBreak">بريك 5 د</button>
+        </div>
+      </div>
+
+      <!-- Ambient Sound Mixer (Web Audio API - No internet needed) -->
+      <div class="mixer-box glass">
+        <h3>🎧 ميكسر أصوات التركيز (شغال بدون نت)</h3>
+        <p class="muted">اختاري صوت يعزلك عن الدوشة وأنتِ بتذاكري:</p>
+        <div class="mixer-btns">
+          <button class="btn btn-sm" id="soundRain">🌧️ صوت مطر ناعم</button>
+          <button class="btn btn-sm" id="soundWhite">🌊 عزل ضوضاء</button>
+          <button class="btn btn-sm" id="soundStop">⏹ إيقاف الصوت</button>
+        </div>
+        <label class="vol-row">مستوى الصوت: <input type="range" id="soundVol" min="0" max="1" step="0.05" value="0.2" /></label>
+      </div>
+    </div>
+
+    <!-- Full Dynamic To-Do List -->
+    <div class="todo-box glass">
+      <h3>قائمة مهام المذاكرة (تقدري تضيفي وتمسحي براحتك)</h3>
+      <div class="todo-input-row">
+        <input type="text" id="todoInput" placeholder="مثلاً: حل امتحان نحو شامل، مراجعة فصل 2..." />
+        <button class="btn btn-primary btn-sm" id="todoAddBtn">إضافة مهمة +</button>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+    </div>
+
+    <!-- Dream College Calculator -->
+    <div class="dream-calc glass">
+      <h3>🎓 حاسبة "كم باقي على حلمي؟"</h3>
+      <div class="calc-row">
+        <input type="text" id="dreamFaculty" placeholder="اسم الكلية اللي نفسك فيها (مثلاً: طب، هندسة، إعلام...)" />
+        <input type="number" id="dreamScore" placeholder="المجموع %" min="50" max="100" />
+        <button class="btn btn-primary btn-sm" id="calcDreamBtn">اعملي خطة</button>
+      </div>
+      <p id="dreamResult" class="dream-result"></p>
+    </div>
+
+    <!-- Exam Time Matrix -->
+    <div class="matrix-grid">
+      <div class="m-card glass m1"><h4>🔴 مهم وعاجل</h4><p>الدروس المتراكمة وامتحانات بكرة.</p></div>
+      <div class="m-card glass m2"><h4>🟡 مهم ومش عاجل</h4><p>المراجعة الأسبوعية وتلخيص الأفكار.</p></div>
+      <div class="m-card glass m3"><h4>🔵 عاجل ومش مهم</h4><p>إشعارات الموبايل والرسائل العادية.</p></div>
+      <div class="m-card glass m4"><h4>⚪ يتأجل لبعد الامتحانات</h4><p>السكرول الطويل والتفكير الزيادة.</p></div>
+    </div>
+  </section>
+
+  <!-- MUSIC & VIBES (Rami Sabry) -->
+  <section id="music" class="section reveal">
+    <div class="section-head">
+      <span class="tag">موسيقى الروقان</span>
+      <h2>أحلى 3 أغاني من رامي صبري 🎵</h2>
+      <p>عشان تفصلي شوية من ضغط المذاكرة وتسمعي حاجة على ذوقك.</p>
+    </div>
+    <div class="songs-grid">
+      <div class="song-card glass tilt-card">
+        <div class="song-num">01</div>
+        <h3>ألف ما شاء الله</h3>
+        <p>"طاقة إيجابية وغزل راقي يليق بيكي ويفكرك دايماً قد إيه أنتِ جميلة."</p>
+        <a href="https://www.youtube.com/results?search_query=رامي+صبري+ألف+ما+شاء+الله" target="_blank" class="btn btn-sm">تشغيل على يوتيوب ▶</a>
+      </div>
+      <div class="song-card glass tilt-card">
+        <div class="song-num">02</div>
+        <h3>إهدى</h3>
+        <p>"أغنية معمولة مخصوص عشان تفصلك من التوتر وضغط تالتة ثانوي."</p>
+        <a href="https://www.youtube.com/results?search_query=رامي+صبري+إهدى" target="_blank" class="btn btn-sm">تشغيل على يوتيوب ▶</a>
+      </div>
+      <div class="song-card glass tilt-card">
+        <div class="song-num">03</div>
+        <h3>يمكن خير</h3>
+        <p>"إحساس دافي وهادي يسيب جواكِ راحة نفسية إن كل اللي جاي خير."</p>
+        <a href="https://www.youtube.com/results?search_query=رامي+صبري+يمكن+خير" target="_blank" class="btn btn-sm">تشغيل على يوتيوب ▶</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES & FUN: Spin the Wheel & Constellation Canvas -->
+  <section class="section reveal">
+    <div class="section-head">
+      <span class="tag">وقت الفصلان</span>
+      <h2>العبي شوية وطلّعي التوتر 🎡✨</h2>
+    </div>
+    <div class="dual-grid">
+      <!-- Spin the Wheel -->
+      <div class="wheel-box glass">
+        <h3>عجلة الحظ والمكافآت</h3>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer">▼</div>
+          <div class="wheel" id="luckyWheel"></div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="spinBtn">لفّي العجلة 🎲</button>
+        <p id="wheelResult" class="wheel-result"></p>
+      </div>
+
+      <!-- Connect the Stars Mini Game -->
+      <div class="stars-game glass">
+        <h3>وصّلي النجوم وارسمي لوحتك 🌟</h3>
+        <p class="muted">اضغطي جوه المربع عشان تنوري نجوم وتوصليهم ببعض</p>
+        <canvas id="constellationCanvas" width="360" height="240"></canvas>
+        <button class="btn btn-sm" id="clearStars">مسح الرسمة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORIES & POLAROID GALLERY (All 5 Photos) -->
+  <section id="memories" class="section reveal">
+    <div class="section-head">
+      <span class="tag">ألبوم مي</span>
+      <h2>أحلى ذكريات وصور 📸</h2>
+      <p>اضغطي على أي صورة عشان تفتح بحجمها الكامل.</p>
+    </div>
+    <div class="polaroid-grid">
+      <figure class="polaroid tilt-card" data-caption="جمال وهدوء وثقة في النفس ✨">
+        <img src="1.jpg" alt="مي 1" />
+        <figcaption>جمال وهدوء ✨</figcaption>
+      </figure>
+      <figure class="polaroid tilt-card" data-caption="أحلى ضحكة تهون الدنيا ❤️">
+        <img src="2.jpg" alt="مي 2" />
+        <figcaption>أحلى ضحكة ❤️</figcaption>
+      </figure>
+      <figure class="polaroid tilt-card" data-caption="شياكة ورقي في كل تفصيلة 🌹">
+        <img src="3.jpg" alt="مي 3" />
+        <figcaption>شياكة ورقي 🌹</figcaption>
+      </figure>
+      <figure class="polaroid tilt-card" data-caption="Happiness starts with you 🖤">
+        <img src="4.jpg" alt="مي 4" />
+        <figcaption>Happiness 🖤</figcaption>
+      </figure>
+      <figure class="polaroid tilt-card" data-caption="ذكريات حلوة دايماً 💫">
+        <img src="5.jpg" alt="مي 5" />
+        <figcaption>ذكريات حلوة 💫</figcaption>
+      </figure>
+    </div>
+
+    <!-- VIP Card + Mood Tracker -->
+    <div class="vip-mood-grid" style="margin-top:28px;">
+      <div class="vip-card tilt-card">
+        <div class="vip-top">
+          <img src="2.jpg" alt="ضحكة مي" class="vip-avatar" />
+          <div>
+            <span class="vip-label">VIP ACCESS • HEART EDITION</span>
+            <h3>مي (أجمل ضحكة)</h3>
+          </div>
+        </div>
+        <p class="vip-quote">"ضحكتك هي اللي بتهون الدنيا.. ربنا يديمها عليكِ دايماً وتفرحي بنجاحك."</p>
+        <div class="vip-bottom"><span>مميزة للأبد</span><span>2026 / 2027</span></div>
+      </div>
+
+      <div class="mood-box glass">
+        <h3>رادار مزاجك الأسبوعي 🎭</h3>
+        <div class="mood-btns">
+          <button class="m-btn" data-mood="مبسوطة 😊">😊 مبسوطة</button>
+          <button class="m-btn" data-mood="تعبانة 😴">😴 تعبانة</button>
+          <button class="m-btn" data-mood="متوترة 😰">😰 متوترة</button>
+          <button class="m-btn" data-mood="زهقانة 😑">😑 زهقانة</button>
+        </div>
+        <div id="moodHistory" class="mood-history"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN WHEN ENVELOPES (Typewriter Effect) -->
+  <section class="section reveal">
+    <div class="section-head">
+      <span class="tag">Open When...</span>
+      <h2>افتحي الظرف لما... 💌</h2>
+    </div>
+    <div class="envelopes-grid">
+      <button class="env-btn glass" data-msg="افتكري إني دايماً في ضهرك وبشجعك من قلبي، وبتمنالك أحلى نجاح في الدنيا كلها يا مي ❤️">افتحي لما تفتقديني ❤️</button>
+      <button class="env-btn glass" data-msg="أنتِ ذاكرتي وتعبتي، ادخلي اللجنة هادية ومتوكلة على الله وإن شاء الله الامتحان ييجي في صفك 📝">افتحي قبل الامتحان 📝</button>
+      <button class="env-btn glass" data-msg="عاش يا بطلة! فخور بيكي إنك كملتي يومك، دلوقتي وقتك تفصلي وتستريحي وتنامي مطمنة 🌙">افتحي آخر اليوم 🌙</button>
+      <button class="env-btn glass" data-msg="إياكِ تشكي في قدراتك! أنتِ أذكى وأشطر مما تتخيلي وهتفاجئي الكل بنتيجتك الحلوة 💪">افتحي لو شكيتي في نفسك 💪</button>
+    </div>
+    <div class="typewriter-box glass" id="typewriterBox">اضغطي على أي ظرف فوق عشان تتكتب لك الرسالة لايف ✨</div>
+  </section>
+
+  <!-- LIVE CARD GENERATOR, JOURNAL & TIME CAPSULE -->
+  <section id="dreams" class="section reveal">
+    <div class="dual-grid">
+      <!-- Live Affirmation Poster Maker -->
+      <div class="poster-maker glass">
+        <h3>🎨 صانع بطاقة التوكيد الخاصة بيكي</h3>
+        <input type="text" id="posterInput" placeholder="اكتبي جملة بتشجعك (مثلاً: هقفل الأحياء بإذن الله)" />
+        <div class="poster-preview" id="posterPreview">
+          <span>مـــي • بطلة 2027</span>
+          <p id="posterText">أنا قدها وهحقق حلمي بإذن الله ✨</p>
+        </div>
+      </div>
+
+      <!-- Journal + Export TXT -->
+      <div class="journal-box glass">
+        <h3>نوتة الفضفضة (محفوظة تلقائياً) ✍️</h3>
+        <textarea id="journalText" placeholder="اكتبي أي حاجة مضايقاكي هنا أو ذكرياتك..."></textarea>
+        <div class="journal-actions">
+          <button class="btn btn-sm" id="exportJournal">تحميل مذكراتي كملف TXT 📥</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Time Capsule -->
+    <div class="capsule-box glass" style="margin-top:20px;">
+      <h3>⏳ كبسولة الزمن ليوم النتيجة</h3>
+      <p class="muted">اكتبي رسالة لنفسك تفتحيها يوم ما النتيجة تطلع بإذن الله:</p>
+      <div class="todo-input-row">
+        <input type="text" id="capsuleInput" placeholder="يا مي المستقبل، فاكرة لما كنتي بتذاكري..." />
+        <button class="btn btn-primary btn-sm" id="saveCapsuleBtn">اقفلي الكبسولة 🔒</button>
+      </div>
+      <p id="capsuleStatus" class="capsule-status"></p>
+    </div>
+
+    <!-- Official Certificate -->
+    <div class="certificate-card" style="margin-top:24px;">
+      <div class="cert-border">
+        <span class="cert-badge">شهادة تقدير وفخر رسمية 🏆</span>
+        <h2 class="shimmer-text">الطالبة البطلة: مـــي</h2>
+        <p>تُمنح هذه الشهادة تقديراً لمجهودها الكبير في تالتة ثانوي، وإصرارها على تحقيق حلمها ودخول الكلية اللي بتتمناها وتفرح بيها كل اللي بيحبوها.</p>
+        <div class="cert-footer">
+          <span>التاريخ: يوم النتيجة 2027</span>
+          <span class="sig-font">بكل حب وفخر ❤️</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer section">
+    <div class="final-card glass">
+      <p class="final-promise">أنا معاكي خطوة بخطوة لحد ما تفرحي بالنتيجة وتحققّي كل اللي بتحلمي بيه.</p>
+      <div class="hand-sig">معمول بكل حب عشان مي ❤️</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="window.print()">احفظي هديتك PDF 🖨️</button>
+        <a href="#home" class="btn btn-outline">اطلعي لأول الصفحة ↑</a>
+      </div>
+    </div>
+    <p class="copy">نسخة خاصة لمي • 2026 - 2027</p>
+  </footer>
+
+  <!-- Mobile Bottom Navbar -->
+  <nav class="mobile-nav glass">
+    <a href="#home"><span>🏠</span>الرئيسية</a>
+    <a href="#prayer"><span>🕌</span>الصلاة</a>
+    <a href="#study"><span>📚</span>المذاكرة</a>
+    <a href="#music"><span>🎵</span>أغاني</a>
+    <a href="#memories"><span>📸</span>الصور</a>
+  </nav>
+
+  <!-- Floating Mini Audio Controller -->
+  <div class="mini-player glass" id="miniPlayer" hidden>
+    <span id="miniPlayerLabel">🎵 صوت هادي</span>
+    <button id="miniStopBtn">⏹</button>
+  </div>
+
+  <!-- Smart Chatbot Floating Button & Window -->
+  <button class="chat-fab" id="chatFab" title="مساعد مي الذكي">🤖</button>
+  <div class="chat-win glass" id="chatWin" hidden>
+    <div class="chat-head">
+      <strong>مساعد مي للمذاكرة ✨</strong>
+      <button id="chatClose">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="bot-msg">أهلاً يا مي! اختاري سؤال من تحت وهساعدك فوراً:</div>
+    </div>
+    <div class="chat-quick">
+      <button data-q="أبدأ بإيه النهاردة؟">أبدأ بإيه؟</button>
+      <button data-q="أنا خايفة من الامتحان">خايفة من الامتحان</button>
+      <button data-q="نسيت كل اللي ذاكرته!">نسيت المذاكرة</button>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-content glass">
+      <button class="close-modal" id="closeLightbox">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Emergency Modal -->
+  <div class="modal-backdrop" id="emergencyModal" hidden>
+    <div class="modal-box glass">
+      <button class="close-modal" id="closeEmergency">✕</button>
+      <h2>وقفّي كل حاجة واهدَي! 💛</h2>
+      <p>يا مي، أنتِ مش ماكينة.. طبيعي تتعبي وطبيعي تحسي بضغط في تالتة ثانوي. بس افتكري دايماً إنك قدها، وإن ربنا شايف تعبك ومش هيضيعه أبداً.</p>
+      <p>خدي نفس عميق، قومي اشربي مية، وصلي ركعتين.. وهترجعي أقوى من الأول!</p>
+      <button class="btn btn-primary" id="okEmergency">تمام، هديت وهرجع أكمل 💪</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
